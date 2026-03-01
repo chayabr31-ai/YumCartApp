@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<web-app xmlns="https://jakarta.ee/xml/ns/jakartaee"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="https://jakarta.ee/xml/ns/jakartaee
+         https://jakarta.ee/xml/ns/jakartaee/web-app_6_0.xsd"
+         version="6.0">
+
+    <display-name>YumCart Food Delivery Application</display-name>
+    <description>Food Delivery Web Application - Running on Tomcat with MySQL</description>
+
+    <!-- Resource Reference for MySQL DataSource -->
+    <resource-ref>
+        <description>MySQL DataSource for YumCart</description>
+        <res-ref-name>jdbc/yumcartdb</res-ref-name>
+        <res-type>javax.sql.DataSource</res-type>
+        <res-auth>Container</res-auth>
+    </resource-ref>
+
+    <!-- Spring Boot handles servlet configuration automatically -->
+    <!-- This file ensures Tomcat compatibility -->
+
+</web-app>

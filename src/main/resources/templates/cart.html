@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cart - YumCart</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark bg-primary">
+        <div class="container">
+            <a class="navbar-brand" th:href="@{/}">🍔 YumCart</a>
+        </div>
+    </nav>
+
+    <main class="container my-4">
+        <h2 class="mb-4">Shopping Cart</h2>
+        
+        <div th:if="${cart != null && !cart.cartItems.isEmpty()}">
+            <div class="table-responsive">
+                <table class="table">
+                    <thead>
+                        <tr>
+                            <th>Item</th>
+                            <th>Price</th>
+                            <th>Quantity</th>
+                            <th>Total</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr th:each="item : ${cart.cartItems}">
+                            <td>
+                                <strong th:text="${item.menuItem.name}">Item Name</strong><br>
+                                <small class="text-muted" th:text="${item.menuItem.restaurant.name}">Restaurant</small>
+                            </td>
+                            <td th:text="${'$' + #numbers.formatDecimal(item.menuItem.price, 1, 2)}">$0.00</td>
+                            <td>
+                                <form th:action="@{/cart/update/{id}(id=${item.id})}" method="post" class="d-inline">
+                                    <input type="number" name="quantity" th:value="${item.quantity}" min="1" class="form-control form-control-sm d-inline-block" style="width: 80px;">
+                                    <button type="submit" class="btn btn-sm btn-outline-primary ms-2">Update</button>
+                                </form>
+                            </td>
+                            <td th:text="${'$' + #numbers.formatDecimal(item.menuItem.price * item.quantity, 1, 2)}">$0.00</td>
+                            <td>
+                                <form th:action="@{/cart/remove/{id}(id=${item.id})}" method="post" class="d-inline">
+                                    <button type="submit" class="btn btn-sm btn-danger">Remove</button>
+                                </form>
+                            </td>
+                        </tr>
+                    </tbody>
+                    <tfoot>
+                        <tr>
+                            <th colspan="3">Total</th>
+                            <th th:text="${'$' + #numbers.formatDecimal(cart.totalAmount, 1, 2)}">$0.00</th>
+                            <th></th>
+                        </tr>
+                    </tfoot>
+                </table>
+            </div>
+            
+            <div class="mt-4">
+                <h4>Checkout</h4>
+                <form th:action="@{/orders/create}" method="post">
+                    <div class="mb-3">
+                        <label for="deliveryAddress" class="form-label">Delivery Address</label>
+                        <textarea class="form-control" id="deliveryAddress" name="deliveryAddress" rows="3" required></textarea>
+                    </div>
+                    <div class="mb-3">
+                        <label for="paymentMethod" class="form-label">Payment Method</label>
+                        <select class="form-select" id="paymentMethod" name="paymentMethod" required>
+                            <option value="CASH">Cash on Delivery</option>
+                            <option value="CARD">Card</option>
+                            <option value="ONLINE">Online Payment</option>
+                        </select>
+                    </div>
+                    <input type="hidden" name="restaurantId" th:value="${cart.cartItems[0].menuItem.restaurant.id}">
+                    <button type="submit" class="btn btn-success btn-lg">Place Order</button>
+                </form>
+            </div>
+        </div>
+        
+        <div th:if="${cart == null || cart.cartItems.isEmpty()}" class="alert alert-info">
+            Your cart is empty. <a th:href="@{/home}">Browse restaurants</a> to add items.
+        </div>
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

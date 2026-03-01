@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Context>
+    <!-- Tomcat Context Configuration for MySQL -->
+    <Resource name="jdbc/yumcartdb"
+              auth="Container"
+              type="javax.sql.DataSource"
+              maxTotal="100"
+              maxIdle="30"
+              maxWaitMillis="10000"
+              username="root"
+              password="Mysql@123"
+              driverClassName="com.mysql.cj.jdbc.Driver"
+              url="jdbc:mysql://localhost:3306/yumcartdb?useSSL=false&amp;serverTimezone=UTC&amp;allowPublicKeyRetrieval=true"/>
+    
+    <!-- Application Configuration -->
+    <Parameter name="spring.datasource.url" 
+              value="jdbc:mysql://localhost:3306/yumcartdb?useSSL=false&amp;serverTimezone=UTC&amp;allowPublicKeyRetrieval=true"
+              override="false"/>
+    <Parameter name="spring.datasource.username" value="root" override="false"/>
+    <Parameter name="spring.datasource.password" value="Mysql@123" override="false"/>
+</Context>

@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # YumCart - Food Delivery Web Application
 
 A full-stack food delivery web application built with Java Spring Boot, designed to run on Apache Tomcat with MySQL database.
@@ -199,3 +200,6 @@ This project is for educational purposes.
 ## Author
 
 YumCart Development Team
+=======
+# YumCartApp
+>>>>>>> c131794d1da2ab7e81678eaafa0ee0ff74016ba1
